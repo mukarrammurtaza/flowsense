@@ -1,7 +1,3 @@
-
-
-Uploading flowsense-demo.mp4…
-
 <p align="center">
   <img src="assets/flowsense-logo.svg" alt="Flowsense" width="340">
 </p>
@@ -9,7 +5,9 @@ Uploading flowsense-demo.mp4…
 <p align="center"><b>AI-automated ERP for workforce operations: HR, documents, payroll, fleet and staff housing.</b><br>
 n8n workflows · AI document scanning · weekly digests · runs on free local models</p>
 
-<p align="center"><a href="docs/flowsense-demo.mp4"><b>▶ Watch the 2-minute demo</b></a> &nbsp;·&nbsp; <a href="#get-flowsense"><b>Get Flowsense</b></a></p>
+https://github.com/user-attachments/assets/43c418f8-be9d-41c7-b871-4f187a3ac2bc
+
+<p align="center"><a href="#get-flowsense"><b>Get Flowsense</b></a></p>
 
 ---
 
