@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/flowsense-logo.svg" alt="Flowsense" width="340">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/flowsense-logo-dark.svg">
+    <img src="assets/flowsense-logo.svg" alt="Flowsense" width="340">
+  </picture>
 </p>
 
 <p align="center"><b>AI-automated ERP for workforce operations: HR, documents, payroll, fleet and staff housing.</b><br>

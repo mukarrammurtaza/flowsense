@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 92" width="300" height="92">
+  <rect width="64" height="64" rx="15" fill="#0F6972"/>
+  <path d="M13 42 C 21 27, 29 27, 33 35 S 44 44, 49 27" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="49" cy="17" r="4.5" fill="#8FE3D6"/>
+  <text x="78" y="45" font-family="Montserrat, Poppins, 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1"><tspan fill="#F0F6FC">flow</tspan><tspan fill="#8FE3D6">sense</tspan></text>
+  <text x="0" y="86" font-family="Montserrat, Poppins, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#9198A1">Operations that notice things before you do</text>
+</svg>
