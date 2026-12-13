@@ -115,7 +115,7 @@ Document scanning with `qwen3-vl:4b`, a free model running on a laptop:
 
 | Document | Read correctly | Matched | Time |
 |---|---|---|---|
-| Renewed passport | name, number, issue and expiry dates | right employee, by full name | ~20 s |
+| Renewed passport | name, number, birth, issue and expiry dates | right employee, by full name | 15–25 s |
 | Renewed QID | name, number, birth date, expiry | right employee, by QID number | ~20 s |
 | Visa for someone not on staff | all fields | no match, with a warning (correct) | ~60 s |
 
