@@ -77,8 +77,6 @@ file or changes a value, so a wrong guess shows up as a mapping you can correct,
 **2. Document scanning.** Photograph a renewed passport or ID. A vision model reads it, Flowsense finds the
 employee, and shows exactly what would change. Nothing is saved until a person ticks each change and applies it.
 
-![Document scan](docs/screenshots/document-scan.png)
-
 **3. Weekly digest (n8n).** Every Monday at 08:00 an n8n workflow pulls a digest from Flowsense and emails the HR
 team: documents needing action, people leaving and returning, vehicle registrations due, full staff housing. If
 there's nothing to report, nobody gets an email.
