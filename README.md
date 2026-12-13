@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><b>AI-automated ERP for workforce operations: HR, documents, payroll, fleet and staff housing.</b><br>
-n8n workflows · AI document scanning · weekly digests · runs on free local models</p>
+AI spreadsheet import · AI document scanning · n8n workflows · runs on free local models</p>
 
 https://github.com/user-attachments/assets/43c418f8-be9d-41c7-b871-4f187a3ac2bc
 
@@ -17,7 +17,8 @@ https://github.com/user-attachments/assets/43c418f8-be9d-41c7-b871-4f187a3ac2bc
 Flowsense keeps track of the things that quietly go wrong in a company with a large workforce: an ID that expired
 last week, a vehicle registration due next month, a staff room that's already full, someone back from leave whose
 status was never updated. It **notices them before you do**, tells the right people, and turns paperwork into a
-review-and-click step.
+review-and-click step. Moving off spreadsheets is part of that: drop in the old Excel file, whatever its
+column names, and Flowsense checks every row before anything is saved.
 
 It started as an internal HR system I built for a Qatar-based company and has been extended into a product with AI
 document scanning and n8n automation. Everything shown here runs on fictional demo data.
@@ -28,7 +29,7 @@ document scanning and n8n automation. Everything shown here runs on fictional de
 
 | Area | |
 |---|---|
-| **People** | Employee records, documents (QID, passport, visa, health card, licence), status history, HR letters and forms, approvals for leave and termination |
+| **People** | AI import from any spreadsheet, employee records, documents (QID, passport, visa, health card, licence), status history, HR letters and forms, approvals for leave and termination |
 | **Payroll** | Pay-per-order bands for delivery riders, monthly orders import, benefits, deductions and net pay per rider, Excel export |
 | **Fleet** | Company vehicles, drivers and registration (istimara) expiry |
 | **Staff housing** | Properties, rooms, capacity and occupancy |
@@ -38,22 +39,47 @@ document scanning and n8n automation. Everything shown here runs on fictional de
 <table>
   <tr>
     <td><img src="docs/screenshots/employee-data.png" alt="Employee records"></td>
-    <td><img src="docs/screenshots/hr-forms.png" alt="HR forms"></td>
+    <td><img src="docs/screenshots/employee-record.png" alt="Employee record"></td>
   </tr>
   <tr>
-    <td align="center">Employee records</td>
-    <td align="center">HR forms, filled from the record, exported to PDF</td>
+    <td align="center">Employee records, searchable and filterable</td>
+    <td align="center">One employee's record, timeline and files</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/payroll.png" alt="Payroll run"></td>
+    <td><img src="docs/screenshots/vacation-reports.png" alt="Vacation report"></td>
+  </tr>
+  <tr>
+    <td align="center">Monthly payroll run from the orders file</td>
+    <td align="center">Who is away, when they're back, what needs settling</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/hr-forms.png" alt="HR forms"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">HR forms, filled from the record, exported to PDF</td>
   </tr>
 </table>
 
 ## The automated part
 
-**1. Document scanning.** Photograph a renewed passport or ID. A vision model reads it, Flowsense finds the
+**1. Import from any spreadsheet.** Drop in an Excel or CSV file as it is. Headings Flowsense doesn't recognise
+(*Worker*, *RP expiry*, *Current state*) are matched by a local AI model, and you can change any match. Every row is
+then cleaned and checked: day-first dates, amounts like "2,400 QAR", duplicate or existing employee codes, missing
+names, unknown statuses. Problem cells are highlighted with the reason; fix them in place or skip the row. The server
+checks again and saves only clean rows, and each new record notes the import in its timeline.
+
+![AI spreadsheet import](docs/screenshots/import-flow.gif)
+
+The model only proposes which column is which, from the headings and three example values. It never sees the full
+file or changes a value, so a wrong guess shows up as a mapping you can correct, not as quietly wrong data.
+
+**2. Document scanning.** Photograph a renewed passport or ID. A vision model reads it, Flowsense finds the
 employee, and shows exactly what would change. Nothing is saved until a person ticks each change and applies it.
 
 ![Document scan](docs/screenshots/document-scan.png)
 
-**2. Weekly digest (n8n).** Every Monday at 08:00 an n8n workflow pulls a digest from Flowsense and emails the HR
+**3. Weekly digest (n8n).** Every Monday at 08:00 an n8n workflow pulls a digest from Flowsense and emails the HR
 team: documents needing action, people leaving and returning, vehicle registrations due, full staff housing. If
 there's nothing to report, nobody gets an email.
 
@@ -67,14 +93,23 @@ flowchart LR
 
 ![Weekly digest email](docs/screenshots/weekly-digest-email.png)
 
-**3. Status that updates itself.** When leave is approved, the employee's status changes on the first day of
+**4. Status that updates itself.** When leave is approved, the employee's status changes on the first day of
 leave (and, for sick leave, back to Active on the last), through scheduled background jobs. Nobody has to remember.
 
-**4. Ask in plain language.** Managers can also ask questions like *"Whose documents expire before the end of
+**5. Ask in plain language.** Managers can also ask questions like *"Whose documents expire before the end of
 January?"* and get a sortable table back. The model can't touch the database: it picks from seven read-only tools,
 each scoped to the manager's companies.
 
 ## Measured on the demo data
+
+Spreadsheet import with `qwen2.5:7b`, on a 12-row sample file with ten unusual headings and planted mistakes:
+
+| Check | Result |
+|---|---|
+| Headings matched to the right field | 10 / 10, in each of two runs (~5 s) |
+| Planted mistakes caught | duplicate code, code already in the system, missing name, impossible date (31/02), text in a date column, text as a salary, unknown status |
+| Saved after fixing one row | 5 clean rows; the rest skipped, nothing partial written |
+
 
 Document scanning with `qwen3-vl:4b`, a free model running on a laptop:
 
@@ -113,6 +148,8 @@ flowchart LR
 
 - **The assistant can only read.** It gets seven fixed tools, not database access, and every tool is filtered to the
   signed-in manager's companies.
+- **Imports are checked twice.** Rows are validated in the browser for review, then again on the server, which
+  saves only rows without errors.
 - **Scanning never writes on its own.** The model's output is parsed and validated in code (dates, numbers), and a
   person applies each change.
 - **Files are private.** Uploaded documents are served only to signed-in users whose companies own them.
